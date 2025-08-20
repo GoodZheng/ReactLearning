@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            padding: 10px, 15px;
+            border: 1px solid red;
+            font-size: 39px;
+        }
+
+        thead {
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="../lib/react.js"></script>
+    <script src="../lib/react-dom.js"></script>
+    <script src="../lib/babel.js"></script>
+
+    <script src="./data.js"></script>
+
+    <script type="text/babel">
+
+        class App extends React.Component {
+            constructor(props) {
+                super(props)
+                this.state = {
+                    books: books
+                }
+            }
+
+            // 一般都是放在render里面
+            getTotalPrice() {
+                const res = this.state.books.reduce((pre, book) => {
+                    return pre + book.price * book.count
+                }, 0)
+                return res
+            }
+
+            itemIncrement(index) {
+                const newBooks = [...this.state.books]
+                newBooks[index].count += 1
+                this.setState({
+                    books: newBooks
+                })
+            }
+
+            itemReduce(index) {
+                const newBooks = [...this.state.books]
+                newBooks[index].count -= 1
+                this.setState({
+                    books: newBooks
+                })
+            }
+
+            removeItem(index){
+                const newBooks = [...this.state.books]
+                newBooks.splice(index,1)
+                this.setState({
+                    books: newBooks
+                })
+            }
+
+            renderBooksList(){
+                const { books } = this.state
+                return <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>序号</th>
+                                    <th>名称</th>
+                                    <th>出版日期</th>
+                                    <th>价格</th>
+                                    <th>购买数量</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {books.map((book, index) => (
+                                    <tr key={index}>
+                                        <td>{index + 1}</td>
+                                        <td>{book.name}</td>
+                                        <td>{book.date}</td>
+                                        <td>{"￥" + book.price}</td>
+                                        <td>
+                                            <button
+                                                disabled={book.count <= 1}
+                                                onClick={() => this.itemReduce(index)}
+                                            >
+                                                -
+                                            </button>
+
+                                            {book.count}
+
+                                            <button onClick={() => this.itemIncrement(index)}>+</button>
+                                        </td>
+                                        <td>
+                                            <button onClick={() => this.removeItem(index)}>删除</button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+
+                        <h2>总价: {"￥" + this.getTotalPrice()}</h2>  
+                    </div>
+            }
+
+            renderEmpty() {
+                        // {getTotalPrice() 是一个实例方法，而不是一个独立的函数,必须通过this调用}
+
+                return (
+                    <div>
+                        <h2>购物车为空</h2>
+                    </div>
+                )
+            }
+
+            render() {
+                const { books } = this.state
+
+                return books.length ? this.renderBooksList():this.renderEmpty()
+            }
+        }
+
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+        root.render(<App />)
+    </script>
+
+</body>
+
+</html>

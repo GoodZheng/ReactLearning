@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 这里面的东西会被渲染顶替 -->
+    <div id="root"></div>
+
+    <!--  添加依赖:CDN 引入、  npm、下载到本地  -->
+    <script src="../lib/react.js"></script>
+    <script src="../lib/react-dom.js"></script>
+    <script src="../lib/babel.js"></script>
+
+    <script type="text/babel">
+
+
+        class App extends React.Component {
+            constructor(props) {
+                super(props)
+                this.state = {
+                    movies: [
+                        { id: 1, name: "唐顿庄园" },
+                        { id: 2, name: "流浪地球" },
+                        { id: 3, name: "大话西游" },
+                        { id: 4, name: "星际穿越" },
+                        { id: 5, name: "落叶归根" },
+                    ]
+                }
+            }
+            btnClick() {
+                this.setState({
+                    message: "Hello React"
+                })
+            }
+            render() {
+                // 1. 数组
+                // const liEls = []
+                // for  (let i = 0; i < this.state.movies.length; i++) {
+                //     const movie = this.state.movies[i]
+                //     const liEl = <li key={movie.id}>{movie.name}</li>
+                //     liEls.push(liEl)
+                // }
+                // {liEls}
+
+                // 2. 函数式： movies 数组  => liEls 数组
+                const liEls = this.state.movies.map(movie => {
+                    return <li key={movie.id}>{movie.name}</li>
+                })
+
+
+                return (
+                    <div>
+                        <h2>电影列表</h2>
+                        <ul>
+                            {this.state.movies.map(movie =>
+                                <li key={movie.id}>{movie.name}</li>
+                            )}
+                        </ul>
+                    </div>
+                )
+            }
+        }
+
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+        root.render(<App />)
+
+    </script>
+</body>
+
+</html>

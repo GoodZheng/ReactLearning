@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello React</title>
+</head>
+<body>
+    <div id="root"></div>
+    <div id="app"></div>
+
+    <!--  添加依赖:CDN 引入  -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        // 渲染 Hello World
+        // React18 之前的写法：
+        // ReactDOM.render(
+        //     React.createElement('h1', null, 'Hello React'),
+        //     document.querySelector('#root')
+        // )
+        // ReactDoM.render(<h2>HeLLo World</h2>,document.querySeLector("#root"))
+
+        // React18 之后的写法：
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+        root.render(<h2>Hello React</h2>)
+
+        const app = ReactDOM.createRoot(document.querySelector('#app'))
+        app.render(<h2>Hello ZMY</h2>)
+
+        // 一般一个组件有一个根即可
+        
+    </script>
+</body>
+</html>

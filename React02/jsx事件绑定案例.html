@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .active{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="../lib/react.js"></script>
+    <script src="../lib/react-dom.js"></script>
+    <script src="../lib/babel.js"></script>
+
+    <script type="text/babel"> 
+
+        class App extends React.Component{
+            constructor(props){
+                super(props)
+                this.state = {
+                    movies:["星际战记", "唐顿庄园", "唐顿庄园2"],
+                    currentIndex: 0
+                }
+            }
+
+            itemClick(index){
+                this.setState({
+                    currentIndex: index
+                })
+            }
+            
+            render(){
+                const {movies, currentIndex} = this.state
+                return (
+                    <div>
+                        <ul>
+                            {
+                                movies.map((item, index) => (
+                                    <li 
+                                        className={currentIndex === index ? 'active' : ''} key={index}
+                                        onClick={() => {
+                                            this.itemClick(index)
+                                        }}
+                                    >
+                                        {item}
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </div>
+                )
+            }
+        }
+
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+        root.render(<App />)
+    </script>
+
+</body>
+</html>

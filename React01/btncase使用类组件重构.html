@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 这里面的东西会被渲染顶替 -->
+    <div id="root"></div>
+
+    <!--  添加依赖:CDN 引入、  npm、下载到本地  -->
+    <script src="../lib/react.js"></script>
+    <script src="../lib/react-dom.js"></script>
+    <script src="../lib/babel.js"></script>
+
+    <script type="text/babel">
+
+        class App extends React.Component{
+            // 组件数据
+            constructor(props){
+                super(props)
+                this.state = {
+                    message: "Hello World"
+                }
+            }
+
+            // 组件方法(实例方法)
+            btnClick(){
+                // 回调后的 this 是 undefined，故不可以直接 this.setState，需要 bind(this)
+                this.setState({
+                    message: "Hello React"
+                })
+            }
+
+            render(){
+                return (
+                    <div>
+                        <h2>{this.state.message}</h2>
+                        <button onClick={this.btnClick.bind(this)}>修改</button>
+                    </div>
+                )
+            }
+        }
+        
+        // 根组件
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+        root.render(<App />)
+        
+    </script>
+
+</body>
+</html>

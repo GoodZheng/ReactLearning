@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 这里面的东西会被渲染顶替 -->
+    <div id="root"></div>
+
+    <!--  添加依赖:CDN 引入、  npm、下载到本地  -->
+    <script src="../lib/react.js"></script>
+    <script src="../lib/react-dom.js"></script>
+    <script src="../lib/babel.js"></script>
+
+    <script type="text/babel">
+        const root = ReactDOM.createRoot(document.querySelector('#root'))
+
+        let message = "Hello World"
+
+        function btnClick(){
+            message = "Hello React"
+            rootRender()
+        }
+        
+        rootRender()
+        
+        function rootRender(){
+            root.render((
+                <div>
+                    <h2>{message}</h2>
+                    <button onClick={btnClick}>修改</button>
+                </div>
+            ))
+        }
+    </script>
+
+</body>
+</html>
